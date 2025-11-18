@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "AI AutoAnswer Inline",
+  "description": "Fill one-to-one answer boxes automatically using AI",
+  "version": "1.0",
+  "permissions": ["activeTab", "scripting", "storage", "tabs"],
+  "host_permissions": [],
+  "background": {
+    "service_worker": "ai.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.gomycode.com/*",
+        "https://*.learn.gomycode.co/*",
+        "https://student.learn.gomycode.co/*"
+      ],
+      "all_frames": true,
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

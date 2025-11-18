@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Auto Fill</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 10px; width: 360px; }
+      textarea { width: 100%; }
+      input[type="password"] { width: 100%; box-sizing: border-box; }
+      .row { margin-bottom: 8px; }
+    </style>
+  </head>
+  <body>
+    <h3>AI Auto Fill</h3>
+
+    <div class="row" style="margin-bottom:12px;">
+      <label style="display:block;margin-bottom:6px">Mode</label>
+      <label><input type="radio" name="mode" id="modeAutofill" value="autofill" checked/> Autofill</label>
+      <label style="margin-left:12px"><input type="radio" name="mode" id="modeChat" value="chat"/> Chat</label>
+    </div>
+
+    <div class="row">
+      <label for="hfKey">HuggingFace token</label>
+      <input id="hfKey" type="password" placeholder="hf_..." />
+      <label for="hfModelSelect" style="display:block;margin-top:6px">Choose model</label>
+      <select id="hfModelSelect" style="width:100%;box-sizing:border-box;margin-bottom:6px">
+        <option value="openai/gpt-oss-20b">openai/gpt-oss-20b</option>
+        <option value="mistralai/Mistral-7B-Instruct">mistralai/Mistral-7B-Instruct</option>
+        <option value="Qwen/Qwen2.5-7B-Instruct">Qwen/Qwen2.5-7B-Instruct</option>
+        <option value="meta-llama/Llama-3.3-70B-Instruct">meta-llama/Llama-3.3-70B-Instruct</option>
+        <option value="distilgpt2">distilgpt2 (small test)</option>
+      </select>
+      <label for="localApi" style="display:block;margin-top:8px">Local inference API (optional)</label>
+      <input id="localApi" type="text" placeholder="http://127.0.0.1:5000" style="width:100%;box-sizing:border-box;margin-bottom:6px" />
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button id="saveHf">Save</button>
+        <button id="testKey">Test</button>
+      </div>
+      <div id="hfStatus" style="font-size:12px;color:#666;margin-top:8px"></div>
+    </div>
+
+    <!-- Chat UI (hidden unless Chat mode selected) -->
+    <div id="chatArea" style="display:none;margin-top:10px;">
+      <div style="font-weight:600;margin-bottom:6px">Chat</div>
+      <div id="chatMessages" style="border:1px solid #ddd;padding:8px;height:220px;overflow:auto;background:#fafafa;border-radius:6px"></div>
+      <div style="display:flex;gap:8px;margin-top:8px;align-items:flex-start;">
+        <textarea id="chatInput" rows="2" placeholder="Write a message..." style="flex:1;border-radius:6px;padding:6px;"></textarea>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <button id="chatSend">Send</button>
+          <button id="chatClear">Clear</button>
+          <button id="chatInsert">Insert into page</button>
+          <button id="chatPopout">Popout</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
